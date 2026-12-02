@@ -8,7 +8,7 @@ EP=ROOT/"production/human-code/episode-001"
 BUILD=EP/"build"
 SCENES=BUILD/"scenes"
 AUDIO=BUILD/"narration.mp3"
-VTT=BUILD/"narration.vtt"
+SRT=BUILD/"narration.srt"
 OUTPUT=BUILD/"human-code-episode-001.mp4"
 
 def run(cmd):
@@ -23,7 +23,7 @@ def probe_duration(path):
     return float(result.stdout.strip())
 
 def main():
-    for path in (AUDIO,VTT):
+    for path in (AUDIO,SRT):
         if not path.exists():
             raise SystemExit(f"Missing required file: {path}")
     frames=sorted(SCENES.glob("scene-*.png"))
@@ -37,7 +37,7 @@ def main():
             f.write(f"file '{frame.resolve()}'\n")
             f.write(f"duration {per_scene:.4f}\n")
         f.write(f"file '{frames[-1].resolve()}'\n")
-    subtitle_path=str(VTT.resolve()).replace("\\","/").replace(":","\\:")
+    subtitle_path=str(SRT.resolve()).replace("\\","/").replace(":","\\:")
     vf=(
         "scale=1920:1080:force_original_aspect_ratio=decrease,"
         "pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x0d121e,"
