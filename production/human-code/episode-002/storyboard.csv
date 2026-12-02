@@ -1,0 +1,7 @@
+scene_id,relative_start,relative_end,visual_type,visual_description,on_screen_text,narration_section
+01,0,15,handdrawn_hook,"Desenho infantil de uma pessoa tentando trocar uma galinha por sandálias; balões de fala e interrogação rabiscada","QUEM INVENTOU O DINHEIRO?","Hook: ninguém inventou tudo de uma vez"
+02,15,30,mesopotamia,"Tábua de argila rabiscada com marcas, saco de cevada, peso de prata e pequeno templo","MESOPOTÂMIA · CONTAS · DÍVIDAS · CRÉDITO","Mercadorias e registros de valor"
+03,30,45,lydia_coin,"Mapa infantil simples apontando para a atual Turquia; moeda amarela irregular com carimbo de leão","LÍDIA · c. 650 a.C. · ELETRO","Primeiras moedas cunhadas conhecidas"
+04,45,60,ancient_banking,"Templo, comerciante e pote de grãos; setas de empréstimo e devolução","EMPRÉSTIMOS ANTES DAS MOEDAS","Atividades bancárias antigas"
+05,60,75,greek_banking,"Balcão de cambista grego desenhado à mão, balança e moedas; personagem com bolsa","GRÉCIA ANTIGA · CAMBISTAS E BANQUEIROS","Especialização das funções bancárias"
+06,75,90,closing,"Linha do tempo desenhada com cevada, tábua, prata e moeda; personagem escolhe entre ouro e cevada","DINHEIRO NÃO TEVE UM ÚNICO INVENTOR","Resumo e pergunta final"
