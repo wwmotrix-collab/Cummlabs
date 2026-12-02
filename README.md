@@ -8,7 +8,9 @@ Operação editorial para cinco canais sem rosto, com produção assistida por I
 
 - [x] Definição das cinco marcas e idiomas
 - [x] Arquitetura MVP documentada
-- [ ] Validar pipeline de vídeo em nuvem
+- [x] Criar pacote editorial do piloto Human Code (roteiro, storyboard, Shorts e fontes)
+- [x] Configurar pipeline de renderização em nuvem (primeira versão)
+- [ ] Validar renderização real e revisar MP4 antes de publicar
 - [ ] Criar primeiro roteiro e vídeo piloto
 - [ ] Aprovar manualmente e publicar
 - [ ] Medir retenção, CTR, inscritos e cliques comerciais
@@ -73,3 +75,19 @@ Executar localmente: `python scripts/radar.py`. O workflow do GitHub Actions tam
 - [gustav0thethird/youtube-pipeline](https://github.com/gustav0thethird/youtube-pipeline) — referência simples de TTS, stock, legendas e FFmpeg; experimental e voltado à execução local.
 
 Nenhum desses projetos deve ser executado com credenciais reais antes de revisar código, dependências, licenças e fluxo de autenticação.
+
+
+## Primeiro pacote audiovisual — Human Code
+
+- Pacote editorial: production/human-code/episode-001/
+- Roteiro e locução: narration.txt
+- Storyboard: storyboard.csv
+- Shorts: shorts.md
+- Fontes e checagem: sources.md
+- Registro de direitos: assets-register.csv
+- Renderer de motion graphics: scripts/render_episode.py
+- Montagem FFmpeg: scripts/assemble_episode.py
+- Workflow: .github/workflows/render-human-code.yml
+- Guia de execução pelo smartphone: docs/studio-human-code-mvp.md
+
+A primeira versão usa motion graphics originais gerados em Python/Pillow, voz protótipo via Edge TTS e montagem FFmpeg. Revisão humana obrigatória; não há publicação automática.
