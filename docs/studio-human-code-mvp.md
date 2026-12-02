@@ -3,7 +3,7 @@
 ## What is automated
 1. GitHub Actions checks out the public repository.
 2. Pillow generates ten original 1920×1080 editorial motion-graphic cards and a 1280×720 thumbnail.
-3. Edge TTS creates a prototype Portuguese narration and timed VTT captions.
+3. Edge TTS creates a prototype Portuguese narration and timed SRT captions.
 4. FFmpeg combines the cards, narration and burned-in subtitles into H.264/AAC MP4.
 5. GitHub Actions uploads the MP4, thumbnail, audio and VTT as a 14-day artifact.
 
