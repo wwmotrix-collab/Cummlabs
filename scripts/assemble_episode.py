@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble storyboard frames, narration and subtitles into an MP4."""
+"""Assemble optional licensed B-roll or original graphics, narration and subtitles into MP4."""
 import subprocess
 from pathlib import Path
 
@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 EP=ROOT/"production/human-code/episode-001"
 BUILD=EP/"build"
 SCENES=BUILD/"scenes"
+STOCK=EP/"assets/stock"
 AUDIO=BUILD/"narration.mp3"
 SRT=BUILD/"narration.srt"
 OUTPUT=BUILD/"human-code-episode-001.mp4"
@@ -31,17 +32,27 @@ def main():
         raise SystemExit("No scene images. Run scripts/render_episode.py first.")
     duration=probe_duration(AUDIO)
     per_scene=duration/len(frames)
-    concat=BUILD/"scenes.txt"
+    segments=BUILD/"segments"
+    segments.mkdir(parents=True,exist_ok=True)
+    segment_paths=[]
+    for index,frame in enumerate(frames, start=1):
+        clip=STOCK/f"scene-{index:02d}.mp4"
+        segment=segments/f"segment-{index:02d}.mp4"
+        common=["-vf","scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,fps=30,format=yuv420p",
+                "-an","-c:v","libx264","-preset","veryfast","-crf","22","-t",f"{per_scene:.3f}"]
+        if clip.exists():
+            run(["ffmpeg","-y","-stream_loop","-1","-i",str(clip),*common,str(segment)])
+            print(f"Scene {index:02d}: using optional stock B-roll {clip.name}")
+        else:
+            run(["ffmpeg","-y","-loop","1","-framerate","30","-i",str(frame),*common,str(segment)])
+            print(f"Scene {index:02d}: using original motion-graphic card")
+        segment_paths.append(segment)
+    concat=BUILD/"segments.txt"
     with concat.open("w",encoding="utf-8") as f:
-        for frame in frames:
-            f.write(f"file '{frame.resolve()}'\n")
-            f.write(f"duration {per_scene:.4f}\n")
-        f.write(f"file '{frames[-1].resolve()}'\n")
-    subtitle_path=str(SRT.resolve()).replace("\\","/").replace(":","\\:")
+        for segment in segment_paths:
+            f.write(f"file '{segment.resolve()}'\\n")
+    subtitle_path=str(SRT.resolve()).replace("\\\\","/").replace(":","\\\\:")
     vf=(
-        "scale=1920:1080:force_original_aspect_ratio=decrease,"
-        "pad=1920:1080:(ow-iw)/2:(oh-ih)/2:color=0x0d121e,"
-        "fps=30,format=yuv420p,"
         f"subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=22,"
         "PrimaryColour=&H00FFFFFF,OutlineColour=&H90000000,BorderStyle=1,"
         "Outline=2,Shadow=0,MarginV=48'"
@@ -54,7 +65,7 @@ def main():
         str(OUTPUT)
     ])
     print(f"Rendered: {OUTPUT} ({duration:.1f}s)")
-    print("REVIEW REQUIRED: inspect subtitle timing, pronunciation, facts, audio and thumbnail before publishing.")
+    print("REVIEW REQUIRED: inspect subtitle timing, pronunciation, facts, audio, stock licenses and thumbnail before publishing.")
 
 if __name__=="__main__":
     main()
