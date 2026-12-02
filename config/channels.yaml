@@ -1,0 +1,89 @@
+version: 1
+operation:
+  name: dark-factory
+  timezone: America/Sao_Paulo
+  daily_human_hours: 4
+  primary_goal: revenue
+  languages: [en, pt-BR]
+  launch_strategy: staged
+  human_approval_required: true
+
+channels:
+  - id: future-signal
+    brand: Future Signal
+    language: en
+    market: international
+    niche: AI, software, robotics, and the future of work
+    audience: curious professionals and technology adopters
+    commercial_intent: high
+    primary_revenue: software_affiliates
+    launch_wave: 1
+    status: pilot
+
+  - id: money-mechanics
+    brand: Money Mechanics
+    language: en
+    market: international
+    niche: business models, company strategy, and practical economics
+    audience: founders, freelancers, and business-curious viewers
+    commercial_intent: high
+    primary_revenue: business_tools_and_sponsorships
+    launch_wave: 1
+    status: pilot
+    editorial_guardrails:
+      - No personalized investment recommendations
+      - Distinguish facts, estimates, and opinions
+      - Cite primary sources for financial claims
+
+  - id: lost-archives
+    brand: Lost Archives
+    language: en
+    market: international
+    niche: ancient civilizations, archaeology, and documented historical mysteries
+    audience: history and documentary viewers
+    commercial_intent: medium
+    primary_revenue: books_and_educational_products
+    launch_wave: 2
+    status: queued
+
+  - id: human-code
+    brand: Human Code
+    language: pt-BR
+    market: Brazil
+    niche: everyday psychology, cognitive biases, and human behavior
+    audience: Brazilian adults interested in practical self-knowledge
+    commercial_intent: medium
+    primary_revenue: educational_products_and_books
+    launch_wave: 1
+    status: pilot
+    editorial_guardrails:
+      - Avoid diagnosis and treatment claims
+      - Do not present pop psychology as established science
+      - Cite studies and explain limitations
+
+  - id: beyond-the-known
+    brand: Beyond the Known
+    language: pt-BR
+    market: Brazil
+    niche: science, space, nature, and surprising natural phenomena
+    audience: curious science and education viewers
+    commercial_intent: medium
+    primary_revenue: education_and_advertising
+    launch_wave: 2
+    status: queued
+
+production:
+  pilot_window_days: 14
+  initial_long_videos_per_channel_per_month: 2
+  initial_shorts_per_channel_per_week: 2
+  shorts_must_add_context_or_a_new_edit: true
+  upload_mode: manual_review
+  max_unreviewed_publications: 0
+
+quality_gate:
+  require_sources: true
+  require_human_script_approval: true
+  require_asset_rights_check: true
+  require_audio_video_check: true
+  require_original_value_check: true
+  reject_unverified_claims: true
