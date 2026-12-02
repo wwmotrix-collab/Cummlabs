@@ -1,0 +1,62 @@
+name: Render Human Code episode 001
+
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Edge TTS voice for prototype (review terms before commercial use)
+        required: true
+        default: pt-BR-FranciscaNeural
+  push:
+    paths:
+      - 'production/human-code/episode-001/**'
+      - 'scripts/render_episode.py'
+      - 'scripts/assemble_episode.py'
+      - '.github/workflows/render-human-code.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install renderer dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Pillow edge-tts
+      - name: Generate original motion graphics
+        run: python scripts/render_episode.py
+      - name: Generate narration and timed subtitles
+        env:
+          TTS_VOICE: ${{ inputs.voice || 'pt-BR-FranciscaNeural' }}
+        run: |
+          edge-tts --file production/human-code/episode-001/narration.txt \
+            --voice "$TTS_VOICE" \
+            --write-media production/human-code/episode-001/build/narration.mp3 \
+            --write-subtitles production/human-code/episode-001/build/narration.vtt
+      - name: Assemble MP4
+        run: python scripts/assemble_episode.py
+      - name: Upload production package
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-code-episode-001-review
+          path: |
+            production/human-code/episode-001/build/human-code-episode-001.mp4
+            production/human-code/episode-001/build/thumbnail.png
+            production/human-code/episode-001/build/narration.mp3
+            production/human-code/episode-001/build/narration.vtt
+            production/human-code/episode-001/build/render-manifest.json
+          if-no-files-found: error
+          retention-days: 14
