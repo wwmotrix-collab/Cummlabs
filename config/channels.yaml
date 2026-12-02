@@ -74,7 +74,7 @@ channels:
 
 production:
   pilot_window_days: 14
-  initial_long_videos_per_channel_per_month: 2
+  initial_long_videos_per_channel_per_month: 4
   initial_shorts_per_channel_per_week: 2
   shorts_must_add_context_or_a_new_edit: true
   upload_mode: manual_review
