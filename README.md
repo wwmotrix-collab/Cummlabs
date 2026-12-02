@@ -56,6 +56,16 @@ A meta inicial é custo monetário próximo de zero, não custo zero garantido. 
 - Consulte [o plano de operação](docs/operating-plan.md).
 - Edite [a configuração dos canais](config/channels.yaml).
 
+## RADAR + BRAIN
+
+- `data/ideas.csv` — backlog inicial de hipóteses, ainda não validadas.
+- `docs/radar-scoring.md` — pontuação transparente com portão de evidências.
+- `scripts/radar.py` — classifica ideias e não atribui nota sem validação e três evidências independentes.
+- `prompts/radar-research.md` — pesquisa de demanda, concorrência, lacunas e monetização.
+- `prompts/brain-script.md` — geração de roteiros originais em inglês ou português brasileiro.
+
+Executar localmente: `python scripts/radar.py`. O workflow do GitHub Actions também executa esse teste.
+
 ## Repositórios de referência
 
 - [JEMA-Software-Ltd/faceless-video-pipeline](https://github.com/JEMA-Software-Ltd/faceless-video-pipeline) — pipeline modular de narração, imagens, renderização e QC; não escreve roteiros e seu TTS padrão é pago.
