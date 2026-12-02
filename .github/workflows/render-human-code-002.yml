@@ -1,0 +1,56 @@
+name: Render Human Code x Economica episode 002
+on:
+  workflow_dispatch:
+    inputs:
+      voice:
+        description: Edge TTS voice (prototype; review terms before commercial use)
+        required: true
+        default: pt-BR-FranciscaNeural
+  push:
+    paths:
+      - 'production/human-code/episode-002/**'
+      - 'scripts/render_doodle_episode.py'
+      - 'scripts/assemble_doodle_episode.py'
+      - '.github/workflows/render-human-code-002.yml'
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg and fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install Pillow edge-tts
+      - name: Draw original doodle scenes
+        run: python scripts/render_doodle_episode.py
+      - name: Generate narration and subtitles
+        env:
+          TTS_VOICE: ${{ github.event.inputs.voice || 'pt-BR-FranciscaNeural' }}
+        run: |
+          edge-tts --file production/human-code/episode-002/narration.txt \
+            --voice "$TTS_VOICE" \
+            --write-media production/human-code/episode-002/build/narration.mp3 \
+            --write-subtitles production/human-code/episode-002/build/narration.srt
+      - name: Assemble vertical MP4
+        run: python scripts/assemble_doodle_episode.py
+      - name: Upload review package
+        uses: actions/upload-artifact@v4
+        with:
+          name: human-code-economica-episode-002-review
+          path: |
+            production/human-code/episode-002/build/human-code-economica-episode-002.mp4
+            production/human-code/episode-002/build/narration.mp3
+            production/human-code/episode-002/build/narration.srt
+            production/human-code/episode-002/build/render-manifest.json
+          if-no-files-found: error
+          retention-days: 14
