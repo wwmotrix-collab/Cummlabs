@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0c111d"/><stop offset="1" stop-color="#25324a"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="18"/></filter></defs>
+<rect width="1280" height="720" fill="url(#bg)"/>
+<circle cx="1060" cy="310" r="230" fill="#ffc736" opacity=".12" filter="url(#glow)"/>
+<text x="64" y="86" fill="#ffc736" font-family="DejaVu Sans,Arial" font-size="26" font-weight="bold" letter-spacing="2">HUMAN CODE • PSICOLOGIA DO COTIDIANO</text>
+<text x="64" y="220" fill="#f5f7fa" font-family="DejaVu Sans,Arial" font-size="76" font-weight="bold">POR QUE R$</text>
+<text x="64" y="390" fill="#ffc736" font-family="DejaVu Sans,Arial" font-size="160" font-weight="bold">99,99</text>
+<text x="64" y="490" fill="#f5f7fa" font-family="DejaVu Sans,Arial" font-size="58" font-weight="bold">PARECE MAIS BARATO?</text>
+<rect x="835" y="260" width="365" height="230" rx="28" fill="#ffc736"/>
+<text x="1017" y="355" text-anchor="middle" fill="#0c111d" font-family="DejaVu Sans,Arial" font-size="49" font-weight="bold">R$ 100,00</text>
+<path d="M880 390H1155" stroke="#0c111d" stroke-width="4" opacity=".3"/>
+<text x="1017" y="455" text-anchor="middle" fill="#0c111d" font-family="DejaVu Sans,Arial" font-size="58" font-weight="bold">R$ 0,01</text>
+<text x="64" y="650" fill="#aab8ca" font-family="DejaVu Sans,Arial" font-size="25" font-weight="bold">A CIÊNCIA POR TRÁS DO PREÇO PSICOLÓGICO</text>
+</svg>
