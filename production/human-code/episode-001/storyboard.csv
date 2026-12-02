@@ -1,0 +1,11 @@
+scene_id,relative_start,relative_end,visual_type,visual_description,on_screen_text,narration_section
+01,0,25,cinematic_hook,"Dark retail counter; two oversized price cards enter frame; one-cent coin between them","R$ 99,99  |  R$ 100,00  |  DIFERENÇA: R$ 0,01","Hook and question"
+02,25,55,definition,"Minimal editorial typography; price ladder from 99.99 to 100.00; highlight just-below threshold","PREÇO QUEBRADO / JUST-BELOW","Definition"
+03,55,90,comparison,"Three price labels side by side; isolate the final digits and the threshold crossing","99,99  /  100,00  /  94,99","Visual comparison"
+04,90,135,data_visualization,"Animated-style infographic: 69 studies, 362 effects, 40,541 participants; small effect bar","69 ESTUDOS · 362 EFEITOS · 40.541 PARTICIPANTES","Meta-analysis"
+05,135,170,caveat,"Effect-size bar labelled small; uncertainty band and context cards","EFEITO MÉDIO PEQUENO · MUITA VARIAÇÃO","Limits and quality perception"
+06,170,210,brazilian_research,"Supermarket video-ad mockup with three price endings: 00, 99, irregular","ESTUDO BRASILEIRO · 2025","Brazilian study"
+07,210,245,research_update,"Lab-research motif; two separate measurement cards: explicit questionnaire vs implicit association","MEDIDAS DIFERENTES ≠ RESULTADOS IDÊNTICOS","2026 study"
+08,245,285,context,"Shelf with repeated price tags; one 99-ending price becomes less visually distinct among many","CONTEXTO MUDA O EFEITO","Context and moderators"
+09,285,325,practical_takeaways,"Split screen shopper checklist and merchant controlled-test checklist","COMPARE · TESTE · MEÇA MARGEM","Practical advice"
+10,325,360,closing,"Price cards fade into a simple one-cent coin and Human Code title card","NÃO É MÁGICA. É CONTEXTO.","Closing CTA"
