@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+client_secret.json
+token.json
+credentials.json
+*.pem
+*.key
+renders/
+output/
+work/
+tmp/
+.cache/
+__pycache__/
+*.py[cod]
+.DS_Store
