@@ -40,12 +40,12 @@ jobs:
         run: python scripts/render_episode.py
       - name: Generate narration and timed subtitles
         env:
-          TTS_VOICE: ${{ inputs.voice || 'pt-BR-FranciscaNeural' }}
+          TTS_VOICE: ${{ github.event.inputs.voice || 'pt-BR-FranciscaNeural' }}
         run: |
           edge-tts --file production/human-code/episode-001/narration.txt \
             --voice "$TTS_VOICE" \
             --write-media production/human-code/episode-001/build/narration.mp3 \
-            --write-subtitles production/human-code/episode-001/build/narration.vtt
+            --write-subtitles production/human-code/episode-001/build/narration.srt
       - name: Assemble MP4
         run: python scripts/assemble_episode.py
       - name: Upload production package
