@@ -56,7 +56,7 @@ jobs:
             production/human-code/episode-001/build/human-code-episode-001.mp4
             production/human-code/episode-001/build/thumbnail.png
             production/human-code/episode-001/build/narration.mp3
-            production/human-code/episode-001/build/narration.vtt
+            production/human-code/episode-001/build/narration.srt
             production/human-code/episode-001/build/render-manifest.json
           if-no-files-found: error
           retention-days: 14
