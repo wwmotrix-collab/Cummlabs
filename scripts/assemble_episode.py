@@ -50,8 +50,8 @@ def main():
     concat=BUILD/"segments.txt"
     with concat.open("w",encoding="utf-8") as f:
         for segment in segment_paths:
-            f.write(f"file '{segment.resolve()}'\\n")
-    subtitle_path=str(SRT.resolve()).replace("\\\\","/").replace(":","\\\\:")
+            f.write(f"file '{segment.resolve()}'\n")
+    subtitle_path=str(SRT.resolve()).replace("\\","/").replace(":","\\:")
     vf=(
         f"subtitles='{subtitle_path}':force_style='FontName=DejaVu Sans,FontSize=22,"
         "PrimaryColour=&H00FFFFFF,OutlineColour=&H90000000,BorderStyle=1,"
